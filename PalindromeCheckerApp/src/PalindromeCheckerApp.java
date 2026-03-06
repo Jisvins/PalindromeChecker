@@ -1,34 +1,43 @@
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 public class PalindromeCheckerApp {
+
     public static void main(String[] args) {
 
         System.out.println("WELCOME TO PALINDROME CHECKER APP MANAGEMENT SYSTEM");
-        System.out.println("version:6.0");
-        System.out.println("System instanced successful");
+        System.out.println("Version: 7.0");
+        System.out.println("System instantiated successfully");
         System.out.println();
 
-        String Palindrome = "racecar";
-        boolean flag = true;
-        Stack<Character> stack = new Stack<>();
-        Queue<Character> queue = new LinkedList<>();
+        String input = "refer";
 
-        for (int i = 0; i < Palindrome.length(); i++) {
-            stack.push(Palindrome.charAt(i));
-            queue.add(Palindrome.charAt(i));
+        // Create deque
+        Deque<Character> deque = new ArrayDeque<>();
+
+        // Add characters to deque
+        for (char c : input.toCharArray()) {
+            deque.addLast(c);
         }
 
-        for (int i = 0; i < Palindrome.length(); i++) {
-            char chs = stack.pop();
-            char chq = queue.remove();
+        boolean isPalindrome = true;
 
-            if (Palindrome.charAt(i) != chs && Palindrome.charAt(i) != chq) {
-                flag = false;
+        // Compare first and last characters
+        while (deque.size() > 1) {
+            char first = deque.removeFirst();
+            char last = deque.removeLast();
+
+            if (first != last) {
+                isPalindrome = false;
+                break;
             }
         }
 
-        if (flag) System.out.println("The string " + Palindrome + " is a palindrome.");
-        else System.out.println("The string " + Palindrome + " is not a palindrome .");
+        // Display result
+        if (isPalindrome) {
+            System.out.println(input + " is a palindrome.");
+        } else {
+            System.out.println(input + " is not a palindrome.");
+        }
     }
 }
