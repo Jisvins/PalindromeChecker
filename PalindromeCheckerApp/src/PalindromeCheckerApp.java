@@ -1,6 +1,6 @@
 public class PalindromeCheckerApp {
     public static void main(String[] args){
-        String phrase = "Sajani";
+        String phrase = "jisvin";
         String newphrase = "";
         int i,n;
         n = phrase.length();
