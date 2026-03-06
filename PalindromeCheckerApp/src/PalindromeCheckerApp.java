@@ -1,24 +1,29 @@
+import java.util.Stack;
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
         System.out.println("WELCOME TO PALINDROME CHECKER APP MANAGEMENT SYSTEM");
-        System.out.println("version:4.0");
+        System.out.println("version:5.0");
         System.out.println("System instanced successful");
         System.out.println();
 
         String Palindrome = "racecar";
-        char[] chars = Palindrome.toCharArray();
+        boolean flag=true;
+        Stack<Character> stack = new Stack<>();
 
-        boolean flag = true;
-        int start = 0, end = Palindrome.length()-1;
+        for(int i=0;i<Palindrome.length();i++)
+        {
+            stack.push(Palindrome.charAt(i));
+        }
 
-        while (start < end){
-            if(chars[start] != chars[end]){
+        for(int i=0;i<Palindrome.length();i++)
+        {
+            char ch = stack.pop();
+
+            if(Palindrome.charAt(i)!=ch)
+            {
                 flag = false;
-                break;
             }
-            start ++;
-            end --;
         }
 
         if (flag)  System.out.println("The string " + Palindrome + " is a palindrome.");
